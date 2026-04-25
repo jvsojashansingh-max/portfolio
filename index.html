@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JV â Builder, AI Architect, Solo Founder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0b;
+  --bg2: #111113;
+  --bg3: #18181b;
+  --surface: #1e1e22;
+  --border: #27272a;
+  --border2: #3f3f46;
+  --text: #fafafa;
+  --text2: #a1a1aa;
+  --text3: #71717a;
+  --accent: #818cf8;
+  --accent2: #6366f1;
+  --green: #34d399;
+  --green2: #059669;
+  --orange: #fb923c;
+  --pink: #f472b6;
+  --cyan: #22d3ee;
+  --red: #f87171;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ========= NAV ========= */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(10,10,11,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text2);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta {
+  padding: 8px 20px;
+  background: var(--accent2);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+/* ========= HERO ========= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(99,102,241,0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(34,211,238,0.05) 0%, transparent 50%);
+  animation: heroPulse 15s ease-in-out infinite;
+}
+
+@keyframes heroPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.05) rotate(2deg); }
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(99,102,241,0.1);
+  border: 1px solid rgba(99,102,241,0.2);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 32px;
+}
+
+.hero-badge .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin-bottom: 24px;
+}
+
+.hero h1 .gradient {
+  background: linear-gradient(135deg, var(--accent), var(--cyan), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: clamp(18px, 2.5vw, 22px);
+  color: var(--text2);
+  max-width: 640px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat .number {
+  font-size: 36px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  background: linear-gradient(135deg, var(--text), var(--text2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-stat .label {
+  font-size: 13px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+/* ========= SECTION TITLES ========= */
+section { padding: 120px 0; }
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: 18px;
+  color: var(--text2);
+  max-width: 600px;
+  margin-bottom: 64px;
+}
+
+/* ========= PROJECT CARDS ========= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.project-card:hover::before { opacity: 1; }
+
+.project-card .card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.project-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.project-card .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-live {
+  background: rgba(52,211,153,0.1);
+  color: var(--green);
+  border: 1px solid rgba(52,211,153,0.2);
+}
+
+.status-built {
+  background: rgba(129,140,248,0.1);
+  color: var(--accent);
+  border: 1px solid rgba(129,140,248,0.2);
+}
+
+.status-active {
+  background: rgba(251,146,60,0.1);
+  color: var(--orange);
+  border: 1px solid rgba(251,146,60,0.2);
+}
+
+.project-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.project-card .desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  padding: 4px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: gap 0.2s;
+}
+
+.project-link:hover { gap: 12px; }
+.project-link .arrow { transition: transform 0.2s; }
+.project-link:hover .arrow { transform: translateX(4px); }
+
+/* ========= FEATURED CARD ========= */
+.featured-card {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(34,211,238,0.03));
+  border: 1px solid rgba(99,102,241,0.15);
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.featured-card .featured-layers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.layer-chip {
+  padding: 12px 16px;
+  background: rgba(99,102,241,0.08);
+  border: 1px solid rgba(99,102,241,0.15);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.layer-chip .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(99,102,241,0.15);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========= AI SYSTEMS ========= */
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.ai-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  transition: all 0.3s;
+}
+
+.ai-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+}
+
+.ai-card .emoji {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.ai-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.ai-card .sub {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.ai-card p {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* ========= TECH STACK ========= */
+.tech-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.tech-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 40px;
+}
+
+.tech-cat h3 {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+
+.tech-cat .items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tech-item {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text2);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tech-item .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ========= TRAINING DATA ========= */
+.training-banner {
+  background: linear-gradient(135deg, rgba(52,211,153,0.06), rgba(34,211,238,0.04));
+  border: 1px solid rgba(52,211,153,0.15);
+  border-radius: 20px;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.training-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.t-stat {
+  background: rgba(52,211,153,0.06);
+  border: 1px solid rgba(52,211,153,0.1);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.t-stat .val {
+  font-size: 28px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--green);
+}
+
+.t-stat .lab {
+  font-size: 12px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ========= CONTACT ========= */
+.contact-section {
+  text-align: center;
+  padding: 160px 0;
+}
+
+.contact-section h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+
+.contact-section h2 .gradient {
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-section p {
+  font-size: 18px;
+  color: var(--text2);
+  margin-bottom: 40px;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, var(--accent2), #4f46e5);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(99,102,241,0.3);
+}
+
+/* ========= FOOTER ========= */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+}
+
+footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer .copy {
+  font-size: 14px;
+  color: var(--text3);
+}
+
+footer .links {
+  display: flex;
+  gap: 24px;
+}
+
+footer .links a {
+  font-size: 14px;
+  color: var(--text3);
+  transition: color 0.2s;
+}
+
+footer .links a:hover { color: var(--text); }
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero-stats { gap: 24px; }
+  .hero-stat .number { font-size: 28px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .featured-card { grid-template-columns: 1fr; padding: 28px; }
+  .training-banner { grid-template-columns: 1fr; padding: 28px; }
+  .tech-categories { grid-template-columns: 1fr 1fr; }
+  footer .container { flex-direction: column; gap: 16px; }
+  section { padding: 80px 0; }
+}
+
+/* ========= SCROLL ANIMATIONS ========= */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">JV</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#ai-systems">AI Systems</a>
+      <a href="#stack">Stack</a>
+      <a href="#data">Training Data</a>
+    </div>
+    <a href="mailto:jvsojashansingh@gmail.com" class="nav-cta">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Building the future of human-AI interaction
+    </div>
+    <h1>
+      I build <span class="gradient">intelligent systems</span><br>
+      that understand people.
+    </h1>
+    <p class="hero-sub">
+      Solo founder and AI architect from Mohali, Punjab. I design psychologically grounded AI companions,
+      multi-agent research systems, and full-stack products â from backend to mobile, shipped and live.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="number">12+</span>
+        <span class="label">Shipped Products</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">925</span>
+        <span class="label">Tests Passing</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">36K</span>
+        <span class="label">Training Chunks</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">28+</span>
+        <span class="label">AI Agents Built</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label reveal">What I've Built</div>
+    <h2 class="section-title reveal">Shipped Products</h2>
+    <p class="section-desc reveal">
+      Web apps, mobile apps, AI systems, and business tools â designed, built, and deployed solo.
+    </p>
+
+    <div class="projects-grid">
+
+      <!-- FEATURED: Social Beings -->
+      <div class="project-card featured-card reveal">
+        <div>
+          <div class="card-header">
+            <div class="project-icon" style="background:rgba(99,102,241,0.1);">ð§ </div>
+            <span class="status status-live"><span class="dot" style="width:6px;height:6px;background:var(--green);border-radius:50%;"></span> Live</span>
+          </div>
+          <h3>Social Beings</h3>
+          <p class="desc">
+            AI-powered social platform with Nova â a therapeutic AI companion built on a 7-layer clinical psychology prompt system.
+            48-dimension voice emotion detection via Hume AI EVI. Full cross-platform: web, iOS, and Android.
+            Built in 6 days, 153+ sessions.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Next.js 15</span>
+            <span class="tag">SwiftUI</span>
+            <span class="tag">Jetpack Compose</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Hume AI</span>
+            <span class="tag">OpenRouter</span>
+          </div>
+          <a href="https://web-beta-three-crvahqn411.vercel.app" target="_blank" class="project-link">
+            Visit Live App <span class="arrow">â</span>
+          </a>
+        </div>
+        <div class="featured-layers">
+          <div class="layer-chip"><span class="num">L1</span> Identity Core</div>
+          <div class="layer-chip"><span class="num">L2</span> Cultural Context</div>
+          <div class="layer-chip"><span class="num">L3</span> Personality</div>
+          <div class="layer-chip"><span class="num">L4</span> Session State</div>
+          <div class="layer-chip"><span class="num">L5</span> Task Modes</div>
+          <div class="layer-chip"><span class="num">L6</span> Hard Limits</div>
+          <div class="layer-chip"><span class="num">L7</span> Memory</div>
+          <div class="layer-chip" style="border-color:rgba(52,211,153,0.2);background:rgba(52,211,153,0.06);"><span class="num" style="background:rgba(52,211,153,0.15);color:var(--green);">48</span> Emotion Dims</div>
+        </div>
+      </div>
+
+      <!-- GLOW Fasteners -->
+      <div class="project-card reveal">
+        <div class="card-header">
+          <div class="project-icon" style="background:rgba(251,146,60,0.1);">ð©</div>
+          <span class="status status-live"><span class="dot" style="width:6px;height:6px;background:var(--green);border-radius:50%;"></span> Live</span>
+        </div>
+        <h3>GLOW Fasteners</h3>
+        <p class="desc">
+          Full B2B industrial fastener manufacturer website. Product catalogue with 9 categories,
+          bulk inquiry system, WhatsApp integration, manufacturing & quality sections. Custom domain.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">B2B</span>
+          <span class="tag">SEO</span>
+          <span class="tag">WhatsApp API</span>
+        </div>
+        <a href="https://glowscrews.com" target="_blank" class="project-link">
+          glowscrews.com <span class="arrow">â</span>
+        </a>
+      </div>
+
+      <!-- Sports Lobby -->
+      <div class="project-card reveal">
+        <div class="card-header">
+          <div class="project-icon" style="background:rgba(34,211,238,0.1);">ð¸</div>
+          <span class="status status-live"><span class="dot" style="width:6px;height:6px;background:var(--green);border-radius:50%;"></span> Live</span>
+        </div>
+        <h3>Sports Lobby</h3>
+        <p class="desc">
+          Sports booking and matchmaking platform across Indian cities â Chandigarh, Delhi, Mumbai,
+          Bangalore, Pune. Supports badminton, pickleball, tennis, basketball, table tennis.
+          Venue booking, tournaments, leaderboards.
+        </p>
+        <div class="project-tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Real-time</span>
+          <span class="tag">Multi-city</span>
+        </div>
+        <a href="https://sports-1-beta.vercel.app" target="_blank" class="project-link">
+          Visit App <span class="arrow">â</span>
+        </a>
+      </div>
+
+      <!-- Factory Book -->
+      <div class="project-card reveal">
+        <div class="card-header">
+          <div class="project-icon" style="background:rgba(244,114,182,0.1);">ð</div>
+          <span class="status status-live"><span class="dot" style="width:6px;height:6px;background:var(--green);border-radius:50%;"></span> Live</span>
+        </div>
+        <h3>Factory Book</h3>
+        <p class="desc">
+          Complete accounting system for factory operations. Financial tracking,
+          inventory management, and business reporting â built for Indian manufacturing.
+        </p>
+        <div class="project-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Accounting</span>
+          <span class="tag">Manufacturing</span>
+        </div>
+        <a href="https://screw4411.vercel.app" target="_blank" class="project-link">
+          Visit App <span class="arrow">â</span>
+        </a>
+      </div>
+
+      <!-- Attendance App -->
+      <div class="project-card reveal">
+        <div class="card-header">
+          <div class="project-icon" style="background:rgba(52,211,153,0.1);">ð</div>
+          <span class="status status-live"><span class="dot" style="width:6px;height:6px;background:var(--green);border-radius:50%;"></span> Live</span>
+        </div>
+        <h3>Attendance & Wage System</h3>
+        <p class="desc">
+          Day and night shift attendance tracking with photo verification, overtime calculation,
+          wage management, advance payments, Hindi language support. Admin and employee portals
+          with PDF/Excel export.
+        </p>
+        <div class="project-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Hindi</span>
+          <span class="tag">PWA</span>
+          <span class="tag">Camera API</span>
+        </div>
+        <a href="https://att2-omega.vercel.app" target="_blank" class="project-link">
+          Visit App <span class="arrow">â</span>
+        </a>
+      </div>
+
+      <!-- Factory Challan -->
+      <div class="project-card reveal">
+        <div class="card-header">
+          <div class="project-icon" style="background:rgba(129,140,248,0.1);">ð§¾</div>
+          <span class="status status-live"><span class="dot" style="width:6px;height:6px;background:var(--green);border-radius:50%;"></span> Live</span>
+        </div>
+        <h3>Factory Challan</h3>
+        <p class="desc">
+          Mobile-first challan workflow for factory owners and vendors. Progressive Web App
+          with credential-based auth, service worker caching, and offline support.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">PWA</span>
+          <span class="tag">Service Worker</span>
+        </div>
+        <a href="https://challan-nu.vercel.app" target="_blank" class="project-link">
+          Visit App <span class="arrow">â</span>
+        </a>
+      </div>
+
+      <!-- EVAZ Collection -->
+      <div class="project-card reveal">
+        <div class="card-header">
+          <div class="project-icon" style="background:rgba(244,114,182,0.1);">ð</div>
+          <span class="status status-live"><span class="dot" style="width:6px;height:6px;background:var(--green);border-radius:50%;"></span> Live</span>
+        </div>
+        <h3>EVAZ Collection</h3>
+        <p class="desc">
+          Ethnic fashion brand showcase. Social media-style product gallery with engagement metrics,
+          designed for traditional Indian fashion collections.
+        </p>
+        <div class="project-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">E-commerce</span>
+          <span class="tag">Fashion</span>
+        </div>
+        <a href="https://evaz01.vercel.app" target="_blank" class="project-link">
+          Visit App <span class="arrow">â</span>
+        </a>
+      </div>
+
+      <!-- Build Bottega -->
+      <div class="project-card reveal">
+        <div class="card-header">
+          <div class="project-icon" style="background:rgba(251,146,60,0.1);">ðï¸</div>
+          <span class="status status-active"><span class="dot" style="width:6px;height:6px;background:var(--orange);border-radius:50%;"></span> Active</span>
+        </div>
+        <h3>Build Bottega</h3>
+        <p class="desc">
+          Full social media management for an architecture firm (@thebuildbottega).
+          Content strategy, reel pipelines, engagement optimization â powered by AI agent teams.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Content Strategy</span>
+          <span class="tag">Instagram</span>
+          <span class="tag">AI Agents</span>
+        </div>
+      </div>
+
+      <!-- InnerWar -->
+      <div class="project-card reveal">
+        <div class="card-header">
+          <div class="project-icon" style="background:rgba(248,113,113,0.1);">ð¬</div>
+          <span class="status status-built"><span class="dot" style="width:6px;height:6px;background:var(--accent);border-radius:50%;"></span> Built</span>
+        </div>
+        <h3>InnerWar</h3>
+        <p class="desc">
+          AI-generated reels pipeline. Automated content creation at scale using
+          multiple generation approaches â Fabric AI, Higgsfield, n8n workflows.
+        </p>
+        <div class="project-tags">
+          <span class="tag">AI Video</span>
+          <span class="tag">Automation</span>
+          <span class="tag">n8n</span>
+        </div>
+      </div>
+
+      <!-- Fabric AI -->
+      <div class="project-card reveal">
+        <div class="card-header">
+          <div class="project-icon" style="background:rgba(34,211,238,0.1);">ð¨</div>
+          <span class="status status-built"><span class="dot" style="width:6px;height:6px;background:var(--accent);border-radius:50%;"></span> Built</span>
+        </div>
+        <h3>Fabric AI</h3>
+        <p class="desc">
+          LoRA video generation pipeline on RunPod GPUs. Web frontend for job management,
+          model training, and video generation at scale.
+        </p>
+        <div class="project-tags">
+          <span class="tag">LoRA</span>
+          <span class="tag">RunPod</span>
+          <span class="tag">GPU</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AI SYSTEMS -->
+<section id="ai-systems" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-label reveal">Intelligence Layer</div>
+    <h2 class="section-title reveal">AI Systems & Agent Teams</h2>
+    <p class="section-desc reveal">
+      Autonomous systems that research, sell, create, and think â built from scratch, not wrappers.
+    </p>
+
+    <div class="ai-grid">
+      <div class="ai-card reveal">
+        <div class="emoji">ð¤</div>
+        <h3>JARVIS</h3>
+        <div class="sub">Intelligence OS &middot; v2.45 &middot; 925 Tests</div>
+        <p>Personal intelligence operating system. Feed discovery with HTML alternate links, per-domain TTL overrides. The backbone for everything else.</p>
+      </div>
+
+      <div class="ai-card reveal">
+        <div class="emoji">ð</div>
+        <h3>Sherlock</h3>
+        <div class="sub">12-Agent Research System</div>
+        <p>Autonomous deep research engine. Spawns parallel agents to investigate any topic, synthesize findings, and deliver structured reports. Used for market research, competitive analysis, and regulatory research.</p>
+      </div>
+
+      <div class="ai-card reveal">
+        <div class="emoji">ð¼</div>
+        <h3>Sales Team</h3>
+        <div class="sub">10-Agent B2B System</div>
+        <p>Specialized agents for prospecting, qualification, messaging, and follow-up. Automated B2B outreach with agent specialization and inter-agent coordination.</p>
+      </div>
+
+      <div class="ai-card reveal">
+        <div class="emoji">ð±</div>
+        <h3>Social Media Team</h3>
+        <div class="sub">6-Agent Content System</div>
+        <p>Content strategy, Instagram analysis, reel concept generation, scheduling, and engagement tracking. Fully automated creative pipeline.</p>
+      </div>
+
+      <div class="ai-card reveal">
+        <div class="emoji">ð§ </div>
+        <h3>Nova AI</h3>
+        <div class="sub">7-Layer Therapeutic Prompt System</div>
+        <p>Clinically-informed AI companion with identity cores, cultural calibration for India/US/UK, 6 personality dials, 5 trust bands, 6 conversation modes, 19 safety limits, and memory retrieval.</p>
+      </div>
+
+      <div class="ai-card reveal">
+        <div class="emoji">ðï¸</div>
+        <h3>Voice Emotion Engine</h3>
+        <div class="sub">Hume AI EVI &middot; 48 Dimensions</div>
+        <p>Real-time voice emotion detection reading 48 dimensions of vocal prosody. WebSocket audio streaming with 14-emotion color mapping and cultural calibration for Indian context.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack" class="tech-section">
+  <div class="container">
+    <div class="section-label reveal">Tools of the Trade</div>
+    <h2 class="section-title reveal">Tech Stack</h2>
+    <p class="section-desc reveal">Everything I use to go from idea to shipped product.</p>
+
+    <div class="tech-categories reveal">
+      <div class="tech-cat">
+        <h3>Frontend</h3>
+        <div class="items">
+          <div class="tech-item"><span class="dot"></span> Next.js 15</div>
+          <div class="tech-item"><span class="dot"></span> React</div>
+          <div class="tech-item"><span class="dot"></span> Tailwind CSS v4</div>
+          <div class="tech-item"><span class="dot"></span> shadcn/ui</div>
+          <div class="tech-item"><span class="dot"></span> TypeScript</div>
+        </div>
+      </div>
+
+      <div class="tech-cat">
+        <h3>Mobile</h3>
+        <div class="items">
+          <div class="tech-item"><span class="dot"></span> SwiftUI (iOS)</div>
+          <div class="tech-item"><span class="dot"></span> Jetpack Compose (Android)</div>
+          <div class="tech-item"><span class="dot"></span> React Native</div>
+        </div>
+      </div>
+
+      <div class="tech-cat">
+        <h3>Backend</h3>
+        <div class="items">
+          <div class="tech-item"><span class="dot"></span> Node.js</div>
+          <div class="tech-item"><span class="dot"></span> Express</div>
+          <div class="tech-item"><span class="dot"></span> SQLite / PostgreSQL</div>
+          <div class="tech-item"><span class="dot"></span> REST APIs</div>
+          <div class="tech-item"><span class="dot"></span> JWT Auth</div>
+        </div>
+      </div>
+
+      <div class="tech-cat">
+        <h3>AI / ML</h3>
+        <div class="items">
+          <div class="tech-item"><span class="dot"></span> OpenRouter</div>
+          <div class="tech-item"><span class="dot"></span> Hume AI EVI</div>
+          <div class="tech-item"><span class="dot"></span> Multi-Agent Systems</div>
+          <div class="tech-item"><span class="dot"></span> Prompt Architecture</div>
+          <div class="tech-item"><span class="dot"></span> LoRA Fine-Tuning</div>
+        </div>
+      </div>
+
+      <div class="tech-cat">
+        <h3>Infrastructure</h3>
+        <div class="items">
+          <div class="tech-item"><span class="dot"></span> Vercel</div>
+          <div class="tech-item"><span class="dot"></span> Render</div>
+          <div class="tech-item"><span class="dot"></span> RunPod (GPU)</div>
+          <div class="tech-item"><span class="dot"></span> GitHub</div>
+        </div>
+      </div>
+
+      <div class="tech-cat">
+        <h3>Automation</h3>
+        <div class="items">
+          <div class="tech-item"><span class="dot"></span> n8n Workflows</div>
+          <div class="tech-item"><span class="dot"></span> Playwright</div>
+          <div class="tech-item"><span class="dot"></span> Browser Automation</div>
+          <div class="tech-item"><span class="dot"></span> Batch Processing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING DATA -->
+<section id="data">
+  <div class="container">
+    <div class="section-label reveal">Knowledge Base</div>
+    <h2 class="section-title reveal">Nova Training Corpus</h2>
+    <p class="section-desc reveal">
+      99 public domain books on psychology, philosophy, persuasion, and human nature â
+      processed into structured training data.
+    </p>
+
+    <div class="training-banner reveal">
+      <div>
+        <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Psychology & Philosophy Training Data</h3>
+        <p style="color:var(--text2);font-size:15px;line-height:1.7;margin-bottom:20px;">
+          Sourced from Project Gutenberg. Cleaned, chunked (2000 chars with 200-char overlap),
+          and tagged with author, title, and category metadata. Ready for fine-tuning, RAG, or
+          enhanced prompt systems.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Marcus Aurelius</span>
+          <span class="tag">Freud</span>
+          <span class="tag">Nietzsche</span>
+          <span class="tag">William James</span>
+          <span class="tag">Plato</span>
+          <span class="tag">Schopenhauer</span>
+          <span class="tag">Kant</span>
+          <span class="tag">Hume</span>
+          <span class="tag">Darwin</span>
+          <span class="tag">Aristotle</span>
+          <span class="tag">+30 more</span>
+        </div>
+      </div>
+      <div class="training-stats">
+        <div class="t-stat">
+          <div class="val">99</div>
+          <div class="lab">Books</div>
+        </div>
+        <div class="t-stat">
+          <div class="val">36K</div>
+          <div class="lab">Chunks</div>
+        </div>
+        <div class="t-stat">
+          <div class="val">60.5M</div>
+          <div class="lab">Characters</div>
+        </div>
+        <div class="t-stat">
+          <div class="val">71.3</div>
+          <div class="lab">MB JSONL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section">
+  <div class="container">
+    <h2 class="reveal">Let's <span class="gradient">build</span> something.</h2>
+    <p class="reveal">I ship fast, think in systems, and build everything solo. If that interests you, let's talk.</p>
+    <a href="mailto:jvsojashansingh@gmail.com" class="contact-btn reveal">
+      jvsojashansingh@gmail.com
+      <span>â</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <span class="copy">JV &middot; Mohali, Punjab, India &middot; 2026</span>
+    <div class="links">
+      <a href="https://github.com/jvsojashansingh-max" target="_blank">GitHub</a>
+      <a href="mailto:jvsojashansingh@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL ANIMATION -->
+<script>
+(function() {
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(function(el) {
+    observer.observe(el);
+  });
+})();
+</script>
+
+</body>
+</html>
